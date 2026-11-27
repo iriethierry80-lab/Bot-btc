@@ -1,10 +1,8 @@
 import time
 import requests
 import os
-
-TOKEN = os.environ.get("8812568297:AAHp_8ISsQSxRT-7hQazwC7kSqT8jWBO3t8")
-CHAT_ID = os.environ.get("8578762781")
-
+TOKEN = os.environ.get("TOKEN")
+CHAT_ID = os.environ.get("CHAT_ID")
 def get_prix(symbol):
     url = f"https://api.binance.com/api/v3/klines?symbol={symbol}&interval=15m&limit=100"
     data = requests.get(url).json()
