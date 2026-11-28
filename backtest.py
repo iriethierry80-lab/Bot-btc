@@ -1,5 +1,5 @@
 import requests, time
-print("📥 Récupération V5...")
+print("📥 Récupération V6 LONG+SHORT...")
 all_closes=[]
 end_time=int(time.time()*1000)
 for i in range(6):
@@ -27,25 +27,34 @@ i=200
 while i < len(closes)-50:
     prix=closes[i]
     ema50=sum(closes[i-50:i])/50
-    ema50_avant=sum(closes[i-60:i-10])/50
     ema200=sum(closes[i-200:i])/200
     rsi=get_rsi(closes[i-14:i+1])
+    signal=0 # 1=LONG, -1=SHORT
 
-    # V5 : On exige que EMA50 MONTE + Prix > EMA50 > EMA200 + RSI Dip
-    if prix > ema50 > ema200 and ema50 > ema50_avant and 30 <= rsi <= 45:
+    if prix > ema50 > ema200 and 30 <= rsi <= 45:
+        signal=1
+    elif prix < ema50 < ema200 and 55 <= rsi <= 70:
+        signal=-1
+
+    if signal!=0:
         trades+=1
-        tp=prix*1.015; sl=prix*0.985
+        if signal==1:
+            tp=prix*1.015; sl=prix*0.985
+        else:
+            tp=prix*0.985; sl=prix*1.015
         gagne=False
         for j in range(i+1, min(i+48, len(closes))):
-            if closes[j]>=tp: gagne=True; break
-            if closes[j]<=sl: break
+            if signal==1 and closes[j]>=tp: gagne=True; break
+            if signal==1 and closes[j]<=sl: break
+            if signal==-1 and closes[j]<=tp: gagne=True; break
+            if signal==-1 and closes[j]>=sl: break
         if gagne: wins+=1; balance*=1.015
         else: losses+=1; balance*=0.985
         i+=24
     else:
         i+=1
 
-print("\n===== 📊 RÉSULTAT V5 - 6 MOIS =====")
+print("\n===== 📊 RÉSULTAT V6 LONG+SHORT =====")
 print(f"Trades: {trades}")
 print(f"Gagnants: {wins} | Perdants: {losses}")
 if trades>0: print(f"Réussite: {wins/trades*100:.1f}%")
