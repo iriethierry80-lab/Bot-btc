@@ -3,7 +3,7 @@ import time
 
 # --- On récupère 6 mois de données BTC ---
 print("📥 Récupération 6 mois de BTC...")
-url = "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000"
+url = "https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000"
 data = requests.get(url).json()
 
 # On prend les prix de clôture
