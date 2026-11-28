@@ -1,5 +1,5 @@
 import requests, time
-print("📥 Récupération V7...")
+print("📥 Récupération V8 Rebond...")
 all_closes=[]
 end_time=int(time.time()*1000)
 for i in range(6):
@@ -26,15 +26,12 @@ balance=1000; wins=losses=0; trades=0
 i=200
 while i < len(closes)-50:
     prix=closes[i]
-    ema50=sum(closes[i-50:i])/50
-    ema200=sum(closes[i-200:i])/200
     rsi=get_rsi(closes[i-14:i+1])
 
-    # V7 : Filtre V5 LONG seul, mais TP 2% / SL 1%
-    if prix > ema50 > ema200 and 30 <= rsi <= 45:
+    # V8 : On achète la panique, RSI < 30
+    if rsi < 30:
         trades+=1
-        tp=prix*1.02  # +2%
-        sl=prix*0.99  # -1%
+        tp=prix*1.02; sl=prix*0.99
         gagne=False
         for j in range(i+1, min(i+72, len(closes))):
             if closes[j]>=tp: gagne=True; break
@@ -45,7 +42,7 @@ while i < len(closes)-50:
     else:
         i+=1
 
-print("\n===== 📊 RÉSULTAT V7 =====")
+print("\n===== 📊 RÉSULTAT V8 REBOND =====")
 print(f"Trades: {trades}")
 print(f"Gagnants: {wins} | Perdants: {losses}")
 if trades>0: print(f"Réussite: {wins/trades*100:.1f}%")
